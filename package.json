@@ -1,0 +1,16 @@
+{
+  "name": "titan-command-deck",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.8.0",
+    "mongodb": "^6.12.0"
+  }
+}
