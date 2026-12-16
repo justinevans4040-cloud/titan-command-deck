@@ -1,6 +1,6 @@
 # TITAN Command Deck v3
 
-Built bundle only — `index.html` plus `assets/` JS/CSS, fonts base64-encoded in `assets-b64/` (run `python3 build_assets.py` to decode fonts into `assets/`). Editable source was not on Lenovo, Ichabod, or in Vercel; this is the Dec 14, 2026 production bundle from `C:\Users\justi\TITAN_v3_Preview`.
+Built bundle only — `index.html` plus `assets/` JS/CSS/fonts. Editable source was not on Lenovo, Ichabod, or in Vercel; this is the Dec 14, 2026 production bundle from `C:\Users\justi\TITAN_v3_Preview`.
 
 Live: https://titan-command-deck.vercel.app
 
