@@ -1,9 +1,10 @@
 import { getDb, ensureSeeded } from "../lib/mongo.mjs";
+import { getGeminiAuthConfig } from "../lib/gemini.mjs";
 import { jsonResponse } from "../lib/validation.mjs";
 
 export function createHealthHandler({ getDbFn = getDb, ensureSeededFn = ensureSeeded } = {}) {
   return async function GET() {
-    const geminiConfigured = Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim());
+    const geminiAuth = getGeminiAuthConfig();
     const mongoConfigured = Boolean(process.env.MONGODB_URI && process.env.MONGODB_URI.trim());
 
     if (!mongoConfigured) {
@@ -11,7 +12,11 @@ export function createHealthHandler({ getDbFn = getDb, ensureSeededFn = ensureSe
         {
           ok: false,
           mongo: { connected: false, cluster: "WAKE", error: "MONGODB_URI not configured" },
-          gemini: { configured: geminiConfigured, models: ["gemini-4-hydrogen", "gemini-decision-2", "gemini-embedding-2"] },
+          gemini: {
+            configured: geminiAuth.configured,
+            mode: geminiAuth.mode,
+            models: ["gemini-4-hydrogen", "gemini-decision-2", "gemini-embedding-2"],
+          },
         },
         503
       );
@@ -39,7 +44,8 @@ export function createHealthHandler({ getDbFn = getDb, ensureSeededFn = ensureSe
           db: db.databaseName,
         },
         gemini: {
-          configured: geminiConfigured,
+          configured: geminiAuth.configured,
+          mode: geminiAuth.mode,
           models: ["gemini-4-hydrogen", "gemini-decision-2", "gemini-embedding-2"],
         },
         counts: { holdsPending, holdsTotal, missions, comms, proofs, audits },
@@ -50,7 +56,7 @@ export function createHealthHandler({ getDbFn = getDb, ensureSeededFn = ensureSe
         {
           ok: false,
           mongo: { connected: false, cluster: "WAKE", error: err.message || "MongoDB ping failed" },
-          gemini: { configured: geminiConfigured },
+          gemini: { configured: geminiAuth.configured, mode: geminiAuth.mode },
         },
         503
       );
