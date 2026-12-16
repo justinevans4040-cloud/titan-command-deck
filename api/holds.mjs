@@ -49,7 +49,7 @@ export function createHoldsHandlers({
       }
 
       if (action === "triage") {
-        const triage = await triageFn({ hold });
+        const triage = await triageFn({ hold, request });
         await db.collection("titan_holds").updateOne(
           { id: hold.id },
           { $set: { geminiTriage: triage } }

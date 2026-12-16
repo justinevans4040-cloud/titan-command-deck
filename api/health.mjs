@@ -3,8 +3,8 @@ import { getGeminiAuthConfig } from "../lib/gemini.mjs";
 import { jsonResponse } from "../lib/validation.mjs";
 
 export function createHealthHandler({ getDbFn = getDb, ensureSeededFn = ensureSeeded } = {}) {
-  return async function GET() {
-    const geminiAuth = getGeminiAuthConfig();
+  return async function GET(request) {
+    const geminiAuth = getGeminiAuthConfig(request);
     const mongoConfigured = Boolean(process.env.MONGODB_URI && process.env.MONGODB_URI.trim());
 
     if (!mongoConfigured) {

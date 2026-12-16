@@ -58,6 +58,7 @@ export function createMdiHandlers({
         prompt: promptCheck.value,
         systemInstruction,
         previousInteractionId: threadState?.lastInteractionId ?? null,
+        request,
       });
 
       const missionId = `mis-${Date.now().toString(36)}`;
@@ -76,7 +77,7 @@ export function createMdiHandlers({
 
       let embedding = null;
       try {
-        embedding = await embedTextFn(`${promptCheck.value}\n${aiResult.text}`);
+        embedding = await embedTextFn(`${promptCheck.value}\n${aiResult.text}`, { request });
       } catch {
         embedding = null;
       }

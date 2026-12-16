@@ -78,6 +78,7 @@ export function createCommsHandlers({
         prompt: textCheck.value,
         systemInstruction: `You are ${chCheck.value} on the TITAN Command Deck Vale Comms mesh, backed by MongoDB Atlas WAKE. Reply concisely and operationally.`,
         previousInteractionId: threadState?.lastInteractionId ?? null,
+        request,
       });
 
       const replyMsg = {

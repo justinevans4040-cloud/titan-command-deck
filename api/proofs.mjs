@@ -30,7 +30,7 @@ export function createProofsHandlers({
 
         let queryVec = null;
         try {
-          queryVec = await embedTextFn(qCheck.value);
+          queryVec = await embedTextFn(qCheck.value, { request });
         } catch {
           queryVec = null;
         }
